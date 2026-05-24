@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Loan Calculator</title>
+  <style>
+    input[type="submit"] {
+      cursor: pointer;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <img src="q3.jfif">
+  <form id="loanForm">
+    <table>
+      <tr>
+        <td><h3>Enter Loan Information:</h3></td>
+      </tr>
+      <tr>
+        <td>1) Amount of the loan:</td>
+        <td><input type="text" id="amount_loan"></td>
+      </tr>
+      <tr>
+        <td>2) Annual percentage rate of interest:</td>
+        <td><input type="text" id="interest"></td>
+      </tr>
+      <tr>
+        <td>3) Repayment period in years:</td>
+        <td><input type="text" id="I_year"></td>
+      </tr>
+      <tr>
+        <td><input type="submit" value="calculate" id="results"></td>
+      </tr>
+      <tr>
+        <td><h3>Loan Repayment Information:</h3></td>
+      </tr>
+      <tr>
+        <td>4) Your monthly payment will be:</td>
+        <td><input type="text" id="mon_payment" ></td>
+      </tr>
+      <tr>
+        <td>5) Your total payment will be:</td>
+        <td><input type="text" id="total_payment" ></td>
+      </tr>
+      <tr>
+        <td>6) Your total interest payment will be:</td>
+        <td><input type="text" id="display" ></td>
+      </tr>
+    </table>
+  </form>
+
+  <script>
+    document.getElementById('loanForm').addEventListener('submit', calculateLoan);
+
+    function calculateLoan(event) {
+      event.preventDefault();
+
+      const loan = parseFloat(document.getElementById('amount_loan').value);
+      const interest = parseFloat(document.getElementById('interest').value) / 100;
+      const years = parseFloat(document.getElementById('I_year').value);
+
+      const totalInterest = loan * interest * years;
+      const totalPayment = loan + totalInterest;
+      const monthlyPayment = (totalPayment / (years * 12)).toFixed(2);
+
+      document.getElementById('display').value = 'R' + totalInterest.toFixed(2);
+      document.getElementById('total_payment').value = 'R' + totalPayment.toFixed(2);
+      document.getElementById('mon_payment').value = 'R' + monthlyPayment;
+    }
+  </script>
+</body>
+</html>

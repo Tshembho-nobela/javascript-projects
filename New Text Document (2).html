@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Calculator</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+}
+
+.calculator {
+  width: 280px;
+  margin: 20vh auto 0 auto;
+  padding: 20px;
+  background-color: black;
+  border: 1px solid black;
+  border-radius: 2%;
+  box-shadow: 6px 6px 6px gray;
+  font-size: 16px;
+}
+
+.calculator input[type="text"] {
+  width: 70.8%;
+  text-align: right;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  background-color: white;
+  height: 40px;
+}
+
+.calculator .buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.calculator .buttons button {
+  border: 0;
+  outline: 0;
+  width: 65px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  background-color: green;
+}
+
+
+</style>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" disabled>
+    <button onclick="clearDisplay()" style="width: 65px;height: 40px;border: 0;border-radius: 10px;margin-left: 2.9%; background-color: red;">C</button>
+    <div class="buttons">
+      <button onclick="appendCharacter('1')">1</button>
+      <button onclick="appendCharacter('2')">2</button>
+      <button onclick="appendCharacter('3')">3</button>
+      <button onclick="appendCharacter('/')">/</button>
+      <button onclick="appendCharacter('4')">4</button>
+      <button onclick="appendCharacter('5')">5</button>
+      <button onclick="appendCharacter('6')">6</button>
+      <button onclick="appendCharacter('-')">-</button>
+      <button onclick="appendCharacter('7')">7</button>
+      <button onclick="appendCharacter('8')">8</button>
+      <button onclick="appendCharacter('9')">9</button>
+      <button onclick="appendCharacter('+')">+</button>
+      <button onclick="appendCharacter('.')">.</button>
+      <button onclick="appendCharacter('0')">0</button>
+     
+      <button onclick="calculate()" style=" background-color: red;">=</button>
+      <button onclick="appendCharacter('*')">*</button>
+    </div>
+  </div>
+
+  <script>
+    function appendCharacter(character) {
+  const display = document.getElementById('display');
+  display.value += character;
+}
+
+function clearDisplay() {
+  const display = document.getElementById('display');
+  display.value = '';
+}
+
+function calculate() {
+  const display = document.getElementById('display');
+  try {
+    display.value = eval(display.value);
+  } catch (error) {
+    display.value = 'Error';
+  }
+}
+
+  </script>
+</body>
+
+</html>
